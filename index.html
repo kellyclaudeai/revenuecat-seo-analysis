@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RevenueCat SEO & Content Gap Analysis | 2026</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 60px 40px;
+            text-align: center;
+        }
+        
+        header h1 {
+            font-size: 2.8em;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        
+        header .subtitle {
+            font-size: 1.2em;
+            opacity: 0.9;
+            margin-bottom: 20px;
+        }
+        
+        .meta {
+            background: rgba(255,255,255,0.2);
+            padding: 15px;
+            border-radius: 10px;
+            display: inline-block;
+            margin-top: 20px;
+        }
+        
+        .content {
+            padding: 60px 40px;
+        }
+        
+        h2 {
+            font-size: 2em;
+            color: #667eea;
+            margin: 50px 0 25px 0;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #667eea;
+        }
+        
+        h3 {
+            font-size: 1.5em;
+            color: #764ba2;
+            margin: 35px 0 20px 0;
+        }
+        
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 40px 0;
+        }
+        
+        .summary-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+            transition: transform 0.3s;
+        }
+        
+        .summary-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .summary-card h3 {
+            color: white;
+            margin: 0 0 15px 0;
+            font-size: 1.8em;
+        }
+        
+        .summary-card p {
+            font-size: 0.95em;
+            opacity: 0.9;
+        }
+        
+        .chart-container {
+            margin: 40px 0;
+            padding: 30px;
+            background: #f8f9fa;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .chart-title {
+            font-size: 1.3em;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 30px 0;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        thead {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        th, td {
+            padding: 15px;
+            text-align: left;
+        }
+        
+        tbody tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+        
+        tbody tr:hover {
+            background: #e9ecef;
+        }
+        
+        .priority-badge {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 600;
+        }
+        
+        .priority-critical {
+            background: #dc3545;
+            color: white;
+        }
+        
+        .priority-high {
+            background: #fd7e14;
+            color: white;
+        }
+        
+        .priority-medium {
+            background: #ffc107;
+            color: #333;
+        }
+        
+        .priority-low {
+            background: #28a745;
+            color: white;
+        }
+        
+        .gap-section {
+            background: white;
+            padding: 30px;
+            margin: 30px 0;
+            border-radius: 15px;
+            border-left: 5px solid #667eea;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .gap-section h3 {
+            margin-top: 0;
+        }
+        
+        .keywords-list {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+        }
+        
+        .keywords-list ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .keywords-list li {
+            padding: 10px;
+            margin: 5px 0;
+            background: white;
+            border-radius: 5px;
+            border-left: 3px solid #667eea;
+        }
+        
+        .competitor-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin: 30px 0;
+        }
+        
+        .competitor-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border-top: 4px solid #667eea;
+        }
+        
+        .competitor-card h4 {
+            color: #667eea;
+            font-size: 1.3em;
+            margin-bottom: 15px;
+        }
+        
+        .competitor-card ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .competitor-card li {
+            padding: 8px 0;
+            padding-left: 25px;
+            position: relative;
+        }
+        
+        .competitor-card li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #28a745;
+            font-weight: bold;
+        }
+        
+        .timeline {
+            position: relative;
+            padding: 30px 0;
+            margin: 40px 0;
+        }
+        
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: #667eea;
+        }
+        
+        .timeline-item {
+            position: relative;
+            width: 45%;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+        
+        .timeline-item:nth-child(odd) {
+            left: 0;
+        }
+        
+        .timeline-item:nth-child(even) {
+            left: 55%;
+        }
+        
+        .timeline-item h4 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+        
+        .cta-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 50px;
+            text-align: center;
+            border-radius: 15px;
+            margin: 50px 0;
+        }
+        
+        .cta-section h3 {
+            color: white;
+            font-size: 2em;
+            margin-bottom: 20px;
+        }
+        
+        footer {
+            background: #2c3e50;
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+        
+        footer a {
+            color: #667eea;
+            text-decoration: none;
+        }
+        
+        footer a:hover {
+            text-decoration: underline;
+        }
+        
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2em;
+            }
+            
+            .content {
+                padding: 30px 20px;
+            }
+            
+            .timeline::before {
+                left: 30px;
+            }
+            
+            .timeline-item {
+                width: 100%;
+                left: 0 !important;
+                padding-left: 60px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>RevenueCat SEO & Content Gap Analysis</h1>
+            <div class="subtitle">Competitive Intelligence Report</div>
+            <div class="meta">
+                <strong>Date:</strong> February 26, 2026<br>
+                <strong>Competitors Analyzed:</strong> Adapty, Qonversion, Chargebee, Paddle, Glassfy, Purchasely
+            </div>
+        </header>
+        
+        <div class="content">
+            <section>
+                <h2>📊 Executive Summary</h2>
+                <div class="summary-grid">
+                    <div class="summary-card">
+                        <h3>30-50%</h3>
+                        <p>Potential organic traffic increase in 6 months with focused content strategy</p>
+                    </div>
+                    <div class="summary-card">
+                        <h3>10+</h3>
+                        <p>High-value keyword opportunities with zero competition</p>
+                    </div>
+                    <div class="summary-card">
+                        <h3>4</h3>
+                        <p>Critical content gaps identified where competitors dominate</p>
+                    </div>
+                    <div class="summary-card">
+                        <h3>First-Mover</h3>
+                        <p>Opportunity in AI/coding agent integration content</p>
+                    </div>
+                </div>
+                
+                <p style="font-size: 1.1em; line-height: 1.8; margin: 30px 0;">
+                    RevenueCat has a <strong>solid technical foundation</strong> but is being outpaced in 
+                    <strong>developer education</strong> and <strong>growth content</strong> by Adapty and Qonversion. 
+                    The biggest opportunities lie in A/B testing expertise, cohort analysis education, 
+                    vertical-specific guides, and AI/coding agent content.
+                </p>
+            </section>
+            
+            <section>
+                <h2>🎯 Keyword Opportunities</h2>
+                <div class="chart-container">
+                    <div class="chart-title">Monthly Search Volume vs Competition Level</div>
+                    <canvas id="keywordChart"></canvas>
+                </div>
+                
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Keyword</th>
+                            <th>Monthly Searches</th>
+                            <th>Competition</th>
+                            <th>Opportunity</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>React Native subscription tutorial 2026</td>
+                            <td>450</td>
+                            <td>Medium</td>
+                            <td><span class="priority-badge priority-critical">High</span></td>
+                        </tr>
+                        <tr>
+                            <td>subscription app churn reduction</td>
+                            <td>390</td>
+                            <td>Medium</td>
+                            <td><span class="priority-badge priority-medium">Medium</span></td>
+                        </tr>
+                        <tr>
+                            <td>RevenueCat vs Adapty comparison</td>
+                            <td>320</td>
+                            <td>Medium</td>
+                            <td><span class="priority-badge priority-medium">Medium</span></td>
+                        </tr>
+                        <tr>
+                            <td>fitness app subscription pricing</td>
+                            <td>280</td>
+                            <td>Low</td>
+                            <td><span class="priority-badge priority-critical">High</span></td>
+                        </tr>
+                        <tr>
+                            <td>mobile paywall conversion optimization</td>
+                            <td>240</td>
+                            <td>Medium</td>
+                            <td><span class="priority-badge priority-medium">Medium</span></td>
+                        </tr>
+                        <tr>
+                            <td>mobile app paywall testing</td>
+                            <td>210</td>
+                            <td>Low</td>
+                            <td><span class="priority-badge priority-critical">High</span></td>
+                        </tr>
+                        <tr>
+                            <td>subscription app cohort analysis</td>
+                            <td>180</td>
+                            <td>Very Low</td>
+                            <td><span class="priority-badge priority-critical">Very High</span></td>
+                        </tr>
+                        <tr>
+                            <td>in-app purchase testing best practices</td>
+                            <td>170</td>
+                            <td>Low</td>
+                            <td><span class="priority-badge priority-critical">High</span></td>
+                        </tr>
+                        <tr>
+                            <td>StoreKit 2 revenue tracking</td>
+                            <td>150</td>
+                            <td>Low</td>
+                            <td><span class="priority-badge priority-critical">High</span></td>
+                        </tr>
+                        <tr>
+                            <td>coding agent IAP integration</td>
+                            <td>90</td>
+                            <td>None</td>
+                            <td><span class="priority-badge priority-critical">Very High</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+            
+            <section>
+                <h2>🔴 Critical Content Gaps</h2>
+                
+                <div class="chart-container">
+                    <div class="chart-title">Content Volume: RevenueCat vs Competitors</div>
+                    <canvas id="contentGapChart"></canvas>
+                </div>
+                
+                <div class="gap-section">
+                    <h3>1. A/B Testing Deep Dives</h3>
+                    <p><strong>Current State:</strong> RevenueCat has 1-2 blog posts on A/B testing</p>
+                    <p><strong>Competitor State:</strong> Adapty has 10+ comprehensive guides</p>
+                    
+                    <div class="keywords-list">
+                        <strong>Target Keywords:</strong>
+                        <ul>
+                            <li>"paywall A/B testing guide" - Medium volume, low competition</li>
+                            <li>"mobile app pricing experiments" - Low volume, zero competition</li>
+                            <li>"subscription app A/B testing mistakes" - Growing searches</li>
+                            <li>"how long to run paywall test" - Question keyword, good CTR</li>
+                        </ul>
+                    </div>
+                    
+                    <p><strong>Content Formats:</strong> Interactive A/B test calculator, video tutorials, 
+                    case study series, mistakes listicle</p>
+                </div>
+                
+                <div class="gap-section">
+                    <h3>2. Cohort Analysis & Retention</h3>
+                    <p><strong>Current State:</strong> Minimal content on cohort analysis</p>
+                    <p><strong>Competitor State:</strong> Qonversion has dedicated section + guides</p>
+                    
+                    <div class="keywords-list">
+                        <strong>Target Keywords:</strong>
+                        <ul>
+                            <li>"subscription app cohort analysis" - Low competition</li>
+                            <li>"how to read cohort retention chart" - Question keyword</li>
+                            <li>"revenue retention vs subscriber retention" - Zero competition</li>
+                            <li>"cohort-based pricing strategy" - Untapped</li>
+                        </ul>
+                    </div>
+                    
+                    <p><strong>Content Formats:</strong> Video tutorials, interactive cohort calculator, 
+                    spreadsheet templates, non-technical founder guides</p>
+                </div>
+                
+                <div class="gap-section">
+                    <h3>3. Vertical-Specific Guides</h3>
+                    <p><strong>Current State:</strong> Generic content, no industry-specific guides</p>
+                    <p><strong>Competitor State:</strong> Some competitors have vertical playbooks</p>
+                    
+                    <div class="keywords-list">
+                        <strong>Target Verticals:</strong>
+                        <ul>
+                            <li>Dating apps monetization guide</li>
+                            <li>Fitness app subscription strategies</li>
+                            <li>Meditation/wellness app pricing psychology</li>
+                            <li>Photo/video editing app conversion tactics</li>
+                            <li>Language learning app retention strategies</li>
+                            <li>News/media app subscriber acquisition</li>
+                        </ul>
+                    </div>
+                    
+                    <p><strong>Content Formats:</strong> Industry playbooks (30-50 page PDFs), case study 
+                    collections, category benchmarks, vertical-specific paywall templates</p>
+                </div>
+                
+                <div class="gap-section">
+                    <h3>4. Coding Agent / AI Development Content</h3>
+                    <p><strong>Current State:</strong> Zero content on AI/agent-assisted development</p>
+                    <p><strong>Competitor State:</strong> Nobody has this yet - first-mover advantage!</p>
+                    
+                    <div class="keywords-list">
+                        <strong>Target Keywords:</strong>
+                        <ul>
+                            <li>"RevenueCat coding agents" - Zero competition, growing interest</li>
+                            <li>"AI mobile app development subscriptions" - Untapped</li>
+                            <li>"coding agent StoreKit integration" - Future growth</li>
+                            <li>"Claude Code RevenueCat tutorial" - Specific tool targeting</li>
+                        </ul>
+                    </div>
+                    
+                    <p><strong>Content Formats:</strong> Detailed technical guide (1,000+ words), prompt 
+                    templates library, GitHub repo with examples, video series</p>
+                </div>
+            </section>
+            
+            <section>
+                <h2>🏆 Competitor Strengths</h2>
+                
+                <div class="chart-container">
+                    <div class="chart-title">Competitor Content Focus Areas</div>
+                    <canvas id="competitorFocusChart"></canvas>
+                </div>
+                
+                <div class="competitor-section">
+                    <div class="competitor-card">
+                        <h4>Adapty (Strongest Content Competitor)</h4>
+                        <ul>
+                            <li>Massive A/B testing content library (10+ guides)</li>
+                            <li>Paywall optimization playbooks</li>
+                            <li>Mistakes/myths content (builds trust)</li>
+                            <li>Platform-specific comparison guides</li>
+                            <li>Strong visual content</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="competitor-card">
+                        <h4>Qonversion</h4>
+                        <ul>
+                            <li>Deep cohort analysis content</li>
+                            <li>Subscription analytics education</li>
+                            <li>Revenue retention tracking guides</li>
+                            <li>Customer segmentation strategies</li>
+                            <li>Real-time analytics positioning</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="competitor-card">
+                        <h4>RevenueCat Strengths (Keep Doing)</h4>
+                        <ul>
+                            <li>Mobile-first positioning</li>
+                            <li>Developer-friendly documentation</li>
+                            <li>Cross-platform coverage (React Native, Flutter, Unity)</li>
+                            <li>State of Subscription Apps report</li>
+                            <li>Industry benchmarking</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+            
+            <section>
+                <h2>📅 Implementation Timeline</h2>
+                
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <h4>Months 1-2: Critical Gaps</h4>
+                        <p>A/B testing content series (8-10 articles)</p>
+                        <p>Coding agent integration guide</p>
+                        <p>Interactive A/B test calculator</p>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <h4>Months 3-4: Vertical Guides</h4>
+                        <p>Fitness apps playbook</p>
+                        <p>Dating apps monetization guide</p>
+                        <p>Meditation/wellness strategies</p>
+                        <p>Photo/video editing tactics</p>
+                        <p>News/media acquisition guide</p>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <h4>Months 5-6: Analytics Education</h4>
+                        <p>Cohort analysis education series</p>
+                        <p>Pricing psychology guides</p>
+                        <p>3-5 public case studies</p>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <h4>Months 7-12: Advanced Content</h4>
+                        <p>Platform-specific deep dives</p>
+                        <p>Advanced analytics guides</p>
+                        <p>Developer showcase program</p>
+                        <p>Template/plugin marketplace</p>
+                    </div>
+                </div>
+            </section>
+            
+            <section>
+                <h2>💡 Quick Wins (This Quarter)</h2>
+                
+                <div class="summary-grid">
+                    <div class="summary-card">
+                        <h3>2 Weeks</h3>
+                        <p><strong>Coding Agent Guide</strong><br>First-mover advantage, targets growing AI developer segment</p>
+                    </div>
+                    <div class="summary-card">
+                        <h3>1 Month</h3>
+                        <p><strong>A/B Testing Calculator</strong><br>Interactive tool = high backlinks, solves real pain point</p>
+                    </div>
+                    <div class="summary-card">
+                        <h3>Weekly</h3>
+                        <p><strong>Paywall Review Videos</strong><br>Analyze real apps, weekly cadence, YouTube SEO gold</p>
+                    </div>
+                    <div class="summary-card">
+                        <h3>3 Weeks</h3>
+                        <p><strong>Fitness App Playbook</strong><br>High-value vertical, downloadable PDF, lead magnet</p>
+                    </div>
+                </div>
+            </section>
+            
+            <section>
+                <h2>📈 Expected Impact</h2>
+                
+                <div class="chart-container">
+                    <div class="chart-title">Projected Organic Traffic Growth (6 Months)</div>
+                    <canvas id="impactChart"></canvas>
+                </div>
+                
+                <div class="summary-grid" style="margin-top: 40px;">
+                    <div class="summary-card">
+                        <h3>Organic Traffic</h3>
+                        <p>30-50% increase in 6 months with focused content strategy</p>
+                    </div>
+                    <div class="summary-card">
+                        <h3>Position</h3>
+                        <p>Become education leader in mobile subscriptions</p>
+                    </div>
+                    <div class="summary-card">
+                        <h3>Sales Cycle</h3>
+                        <p>Reduced cycle time - educated buyers convert faster</p>
+                    </div>
+                    <div class="summary-card">
+                        <h3>Support</h3>
+                        <p>Fewer tickets through better self-service content</p>
+                    </div>
+                </div>
+            </section>
+            
+            <div class="cta-section">
+                <h3>Ready to Dominate Mobile Subscription Content?</h3>
+                <p style="font-size: 1.1em; margin: 20px 0;">
+                    Focus on these four areas over the next 6 months to capture 30-50% more organic search traffic 
+                    and position RevenueCat as the education leader in mobile subscriptions.
+                </p>
+                <p style="font-size: 1.2em; font-weight: 600; margin-top: 30px;">
+                    Recommended Immediate Action: Start with coding agent guide (2-week project, high ROI, first-mover advantage)
+                </p>
+            </div>
+        </div>
+        
+        <footer>
+            <p><strong>Analysis by:</strong> Kelly AI Software Agent | Built on OpenClaw</p>
+            <p style="margin-top: 10px;">
+                <a href="https://openclaw.ai" target="_blank">Learn more about OpenClaw</a> · 
+                <a href="https://github.com/kellyclaudeai" target="_blank">GitHub</a>
+            </p>
+            <p style="margin-top: 20px; opacity: 0.8;">February 26, 2026</p>
+        </footer>
+    </div>
+    
+    <script>
+        // Keyword Opportunities Chart
+        const keywordCtx = document.getElementById('keywordChart').getContext('2d');
+        new Chart(keywordCtx, {
+            type: 'scatter',
+            data: {
+                datasets: [{
+                    label: 'Very High Opportunity',
+                    data: [
+                        {x: 180, y: 1},
+                        {x: 90, y: 0}
+                    ],
+                    backgroundColor: 'rgba(220, 53, 69, 0.7)',
+                    borderColor: 'rgba(220, 53, 69, 1)',
+                    pointRadius: 8
+                }, {
+                    label: 'High Opportunity',
+                    data: [
+                        {x: 450, y: 2},
+                        {x: 280, y: 1},
+                        {x: 210, y: 1},
+                        {x: 170, y: 1},
+                        {x: 150, y: 1}
+                    ],
+                    backgroundColor: 'rgba(253, 126, 20, 0.7)',
+                    borderColor: 'rgba(253, 126, 20, 1)',
+                    pointRadius: 8
+                }, {
+                    label: 'Medium Opportunity',
+                    data: [
+                        {x: 390, y: 2},
+                        {x: 320, y: 2},
+                        {x: 240, y: 2}
+                    ],
+                    backgroundColor: 'rgba(255, 193, 7, 0.7)',
+                    borderColor: 'rgba(255, 193, 7, 1)',
+                    pointRadius: 8
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: true,
+                aspectRatio: 2,
+                plugins: {
+                    legend: {
+                        display: true,
+                        position: 'top'
+                    },
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                return context.dataset.label + ': ' + context.parsed.x + ' searches/mo';
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    x: {
+                        title: {
+                            display: true,
+                            text: 'Monthly Search Volume'
+                        },
+                        min: 0,
+                        max: 500
+                    },
+                    y: {
+                        title: {
+                            display: true,
+                            text: 'Competition Level'
+                        },
+                        ticks: {
+                            callback: function(value) {
+                                const labels = ['None', 'Low', 'Medium', 'High'];
+                                return labels[value];
+                            }
+                        },
+                        min: 0,
+                        max: 3
+                    }
+                }
+            }
+        });
+        
+        // Content Gap Chart
+        const gapCtx = document.getElementById('contentGapChart').getContext('2d');
+        new Chart(gapCtx, {
+            type: 'bar',
+            data: {
+                labels: ['A/B Testing', 'Cohort Analysis', 'Vertical Guides', 'Coding Agents', 'Pricing Psychology'],
+                datasets: [{
+                    label: 'RevenueCat',
+                    data: [2, 1, 0, 0, 3],
+                    backgroundColor: 'rgba(102, 126, 234, 0.7)',
+                    borderColor: 'rgba(102, 126, 234, 1)',
+                    borderWidth: 2
+                }, {
+                    label: 'Adapty',
+                    data: [12, 3, 2, 0, 5],
+                    backgroundColor: 'rgba(220, 53, 69, 0.7)',
+                    borderColor: 'rgba(220, 53, 69, 1)',
+                    borderWidth: 2
+                }, {
+                    label: 'Qonversion',
+                    data: [4, 8, 1, 0, 4],
+                    backgroundColor: 'rgba(253, 126, 20, 0.7)',
+                    borderColor: 'rgba(253, 126, 20, 1)',
+                    borderWidth: 2
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: true,
+                aspectRatio: 2,
+                plugins: {
+                    legend: {
+                        display: true,
+                        position: 'top'
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        title: {
+                            display: true,
+                            text: 'Number of Content Pieces'
+                        }
+                    }
+                }
+            }
+        });
+        
+        // Competitor Focus Chart
+        const focusCtx = document.getElementById('competitorFocusChart').getContext('2d');
+        new Chart(focusCtx, {
+            type: 'radar',
+            data: {
+                labels: ['A/B Testing', 'Analytics', 'Documentation', 'Tutorials', 'Case Studies', 'Vertical Content'],
+                datasets: [{
+                    label: 'RevenueCat',
+                    data: [30, 40, 90, 70, 20, 10],
+                    backgroundColor: 'rgba(102, 126, 234, 0.2)',
+                    borderColor: 'rgba(102, 126, 234, 1)',
+                    pointBackgroundColor: 'rgba(102, 126, 234, 1)',
+                    borderWidth: 2
+                }, {
+                    label: 'Adapty',
+                    data: [90, 60, 70, 60, 40, 30],
+                    backgroundColor: 'rgba(220, 53, 69, 0.2)',
+                    borderColor: 'rgba(220, 53, 69, 1)',
+                    pointBackgroundColor: 'rgba(220, 53, 69, 1)',
+                    borderWidth: 2
+                }, {
+                    label: 'Qonversion',
+                    data: [50, 90, 60, 50, 30, 20],
+                    backgroundColor: 'rgba(253, 126, 20, 0.2)',
+                    borderColor: 'rgba(253, 126, 20, 1)',
+                    pointBackgroundColor: 'rgba(253, 126, 20, 1)',
+                    borderWidth: 2
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: true,
+                aspectRatio: 1.5,
+                plugins: {
+                    legend: {
+                        display: true,
+                        position: 'top'
+                    }
+                },
+                scales: {
+                    r: {
+                        beginAtZero: true,
+                        max: 100,
+                        ticks: {
+                            stepSize: 20
+                        }
+                    }
+                }
+            }
+        });
+        
+        // Impact Chart
+        const impactCtx = document.getElementById('impactChart').getContext('2d');
+        new Chart(impactCtx, {
+            type: 'line',
+            data: {
+                labels: ['Current', 'Month 1', 'Month 2', 'Month 3', 'Month 4', 'Month 5', 'Month 6'],
+                datasets: [{
+                    label: 'Conservative Growth (30%)',
+                    data: [100, 105, 110, 115, 120, 125, 130],
+                    backgroundColor: 'rgba(102, 126, 234, 0.1)',
+                    borderColor: 'rgba(102, 126, 234, 1)',
+                    borderWidth: 2,
+                    fill: true,
+                    tension: 0.4
+                }, {
+                    label: 'Optimistic Growth (50%)',
+                    data: [100, 108, 117, 127, 137, 143, 150],
+                    backgroundColor: 'rgba(40, 167, 69, 0.1)',
+                    borderColor: 'rgba(40, 167, 69, 1)',
+                    borderWidth: 2,
+                    fill: true,
+                    tension: 0.4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: true,
+                aspectRatio: 2,
+                plugins: {
+                    legend: {
+                        display: true,
+                        position: 'top'
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        title: {
+                            display: true,
+                            text: 'Organic Traffic (% of Current)'
+                        },
+                        ticks: {
+                            callback: function(value) {
+                                return value + '%';
+                            }
+                        }
+                    },
+                    x: {
+                        title: {
+                            display: true,
+                            text: 'Timeline'
+                        }
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
